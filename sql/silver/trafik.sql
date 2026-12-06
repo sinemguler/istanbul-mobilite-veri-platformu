@@ -164,3 +164,35 @@ ORDER BY MIN(DATE_TIME);
 
 SELECT COUNT(*) AS snapshot_sayisi
 FROM iceberg_snapshots('lake.silver.trafik');
+
+--İleri Görev:
+SELECT
+    _cekim_zamani,
+    DATE_TIME,
+    GEOHASH,
+    COUNT(*) AS tekrar_sayisi
+FROM trafik_api
+WHERE _cekim_zamani = TIMESTAMP '2024-02-03 01:10:00'
+GROUP BY ALL
+HAVING COUNT(*) > 1
+ORDER BY DATE_TIME;
+
+WITH mukerrer_kayitlar AS (
+    SELECT
+        DATE_TIME,
+        GEOHASH
+    FROM trafik_api
+    WHERE _cekim_zamani = TIMESTAMP '2024-02-03 01:10:00'
+    GROUP BY DATE_TIME, GEOHASH
+    HAVING COUNT(*) > 1
+)
+SELECT
+    t.DATE_TIME,
+    t.GEOHASH,
+    t._kaynak_dosya
+FROM trafik_api t
+INNER JOIN mukerrer_kayitlar m
+    ON t.DATE_TIME = m.DATE_TIME
+    AND t.GEOHASH = m.GEOHASH
+WHERE t._cekim_zamani = TIMESTAMP '2024-02-03 01:10:00'
+ORDER BY t.GEOHASH, t._kaynak_dosya;

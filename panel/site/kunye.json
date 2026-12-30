@@ -1,8 +1,8 @@
 {
   "ad": "sinemguler",
-  "unvan": "",
+  "unvan": "Computer Engineer | Java Backend Developer",
   "linkedin": "",
   "github": "https://github.com/sinemguler/istanbul-mobilite-veri-platformu",
-  "hata": "",
-  "karar": ""
+  "hata": "Gece DAG'ında {{ ds }} mantıksal tarih yüzünden dosyalar bir gün kayıyordu, çıktılardaki tarihleri kontrol edip eşleşmeyi düzelttim.",
+  "karar": "Tabloya partition eklememeyi tercih ettim. Çünkü tablo zaten çok küçük ve tek dosyadan oluşuyordu."
 }

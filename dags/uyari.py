@@ -27,7 +27,6 @@ def ayar():
         return {}
     return dict(s.strip().split("=", 1) for s in dosya.read_text(encoding="utf-8").splitlines() if "=" in s)
 
-
 def gonder(metin):
     """Mesajı kayda yazar; Telegram kuruluysa telefona da gönderir."""
     with open(KOK / ".lab/uyarilar.log", "a", encoding="utf-8") as kayit:
